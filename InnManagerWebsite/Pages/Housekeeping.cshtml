@@ -1,0 +1,19 @@
+@page
+@model InnManagerWebsite.Pages.HousekeepingModel
+@{
+	ViewData["Title"] = "Housekeeping";
+}
+
+<h2>Housekeeping</h2>
+<table>
+	@foreach (var task in Model.HousekeepingTasks)
+	{
+		<tr>
+			<td>@task.TaskID:&nbsp;&nbsp;</td>
+			<td>@task.RoomNumber&nbsp;&nbsp;</td>
+			<td>@task.ScheduledDate.Date&nbsp;&nbsp;</td>
+			<td>@task.Status&nbsp;&nbsp;</td>
+			<td>@task.AssignedStaff</td>
+		</tr>
+	}
+</table>

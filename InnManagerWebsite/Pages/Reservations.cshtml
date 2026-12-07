@@ -1,0 +1,66 @@
+@page
+@model InnManagerWebsite.Pages.ReservationsModel
+@{
+	ViewData["Title"] = "Reservations";
+}
+
+<h2>Search Reservations:</h2>
+<form name="search-options" method="get">
+	<input type="text" asp-for="SearchTerms" placeholder="Search by ID, Guest, or Room" />
+	<div>
+		Type:&nbsp;&nbsp;
+		<select asp-for="SelectedStatus">
+			<option value="">All Statuses</option>
+			<option value="Confirmed">Confirmed</option>
+			<option value="Pending">Pending</option>
+			<option value="Checked Out">Checked Out</option>
+			<option value="Overdue">Overdue</option>
+		</select>
+	</div>
+	
+	<div>
+		Reservations Starting After:&nbsp;&nbsp;
+		<input type="date" asp-for="MinDate" placeholder="MM/DD/YYYY"/>
+	</div>
+	<div>
+		Reservations Ending Before:&nbsp;&nbsp;
+		<input type="date" asp-for="MaxDate" placeholder="MM/DD/YYYY"/>
+	</div>
+	<div>
+		Minimum Reservation Cost:&nbsp;&nbsp;
+		<input type="number" asp-for="MinAmount" placeholder="0.00" step="0.01" />
+	</div>
+	<div>
+		Maximum Reservation Cost:&nbsp;&nbsp;
+		<input type="number" asp-for="MaxAmount" placeholder="0.00" step="0.01" />
+	</div>
+	<div>
+		<input type="submit" value="Search" />
+		<a href="/Reservations" class="button">Clear Filters</a>
+	</div>
+</form>
+
+
+<h2>Reservations Results</h2>
+@if (!Model.ResultReservations.Any())
+{
+	<p>No reservations match your search criteria.</p>
+}
+else
+{
+	<table>
+		@foreach (var reservation in Model.ResultReservations)
+		{
+			<tr>
+				<td>@reservation.ReservationNumber:&nbsp;&nbsp;</td>
+				<td>@reservation.GuestName&nbsp;&nbsp;</td>
+				<td>@reservation.Room&nbsp;&nbsp;</td>
+				<td>@reservation.CheckInDate.Date&nbsp;&nbsp;</td>
+				<td>@reservation.CheckOutDate.Date&nbsp;&nbsp;</td>
+				<td>$@reservation.ReservationCost&nbsp;&nbsp;</td>
+				<td>@reservation.Status</td>
+			</tr>
+		}
+	</table>
+}
+

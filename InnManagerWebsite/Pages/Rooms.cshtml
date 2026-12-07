@@ -1,0 +1,68 @@
+﻿@page
+@model InnManagerWebsite.Pages.RoomsModel
+@{
+
+	ViewData["Title"] = "Rooms";
+}
+
+<h2>Search Rooms:</h2>
+<form name="search-options" method="get">
+	<input type="text" asp-for="SearchTerms" placeholder="Search by Room Number or Type"/>
+	<div>
+		Type:&nbsp;&nbsp;
+		<select asp-for="Type">
+			<option value="">All Types</option>
+			<option value="Standard">Standard</option>
+			<option value="Deluxe">Deluxe</option>
+			<option value="Suite">Suite</option>
+			<option value="Family">Family</option>
+			<option value="Executive">Executive</option>
+			<option value="Accessible">Accessible</option>
+			<option value="Penthouse">Penthouse</option>
+		</select>
+	</div>
+	<div>
+		Status:&nbsp;&nbsp;
+		<select asp-for="IsAvailable">
+			<option value="">All Statuses</option>
+			<option value="true">Available</option>
+			<option value="false">Unavailable</option>
+		</select>
+	</div>
+	<div>
+		Minimum Nightly Rate:&nbsp;&nbsp;
+		<input type="number" asp-for="MinRate" placeholder="0.00" step="0.01"/>
+	</div>
+	<div>
+		Maximum Nightly Rate:&nbsp;&nbsp;
+		<input type="number" asp-for="MaxRate" placeholder="0.00" step="0.01"/>
+	</div>
+	<div>
+		<input type="submit" value="Search" />
+		<a href="/Rooms" class="button">Clear Filters</a>
+	</div>
+</form>
+
+
+<h2>Room Results</h2>
+@if (!Model.ResultRooms.Any())
+{
+	<p>No rooms match your search criteria.</p>
+}
+else
+{
+	<table>
+		@foreach (var room in Model.ResultRooms)
+		{
+			<tr>
+				<td>@room.roomNumber:&nbsp;&nbsp;</td>
+				<td>@room.roomType&nbsp;&nbsp;</td>
+				<td>$@room.NightlyRate&nbsp;&nbsp;</td>
+				<td>@room.Status</td>
+			</tr>
+		}
+	</table>
+
+}
+
+
